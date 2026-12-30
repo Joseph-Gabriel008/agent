@@ -1,0 +1,62 @@
+{
+  "title": "Recorded Supervisor Demo Run (Synthetic CS Student: Arun / CS-DEMO)",
+  "description": "Demonstrates dynamic non-linear routing: Missed-lecture catch-up -> Recursion quiz fail (2/5) -> Diagnostic backtracks to Functions -> Study plan created -> Re-teach return vs print -> Functions passed (4/5) -> Return to Recursion & master (5/5).",
+  "steps": [
+    {
+      "agent_name": "continuity",
+      "target_concept": "recursion",
+      "reason": "Student missed 3 consecutive lectures; generating concise catch-up bridge before testing.",
+      "mode": "replay",
+      "latency_ms": 390
+    },
+    {
+      "agent_name": "evaluator",
+      "target_concept": "recursion",
+      "reason": "Graded 5-question check on recursion (score: 2/5, 40% < 70%; misconception: MISSING_BASE_CASE, FORGOT_RETURN_RECURSE).",
+      "mode": "replay",
+      "latency_ms": 310
+    },
+    {
+      "agent_name": "diagnostic",
+      "target_concept": "functions",
+      "reason": "Failed recursion quiz; tracing prerequisite 'functions' — detected weak return-value & scope understanding.",
+      "mode": "replay",
+      "latency_ms": 480
+    },
+    {
+      "agent_name": "planner",
+      "target_concept": "functions",
+      "reason": "Created a 3-step recovery path: review return vs print -> trace stack frames -> retest functions -> return to recursion.",
+      "mode": "replay",
+      "latency_ms": 420
+    },
+    {
+      "agent_name": "tutor",
+      "target_concept": "functions",
+      "reason": "Delivered targeted lesson in Tanglish/English addressing RETURN_VS_PRINT with one clean code example.",
+      "mode": "replay",
+      "latency_ms": 590
+    },
+    {
+      "agent_name": "evaluator",
+      "target_concept": "functions",
+      "reason": "Re-tested functions prerequisite (score: 4/5 — PASSED 80%!).",
+      "mode": "replay",
+      "latency_ms": 330
+    },
+    {
+      "agent_name": "tutor",
+      "target_concept": "recursion",
+      "reason": "Prerequisite stabilized; returning to recursion with call-stack walkthrough for base cases.",
+      "mode": "replay",
+      "latency_ms": 540
+    },
+    {
+      "agent_name": "evaluator",
+      "target_concept": "recursion",
+      "reason": "Final check on recursion (score: 5/5 — MASTERED! Growth: 2/5 -> 5/5).",
+      "mode": "replay",
+      "latency_ms": 295
+    }
+  ]
+}

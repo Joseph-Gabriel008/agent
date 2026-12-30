@@ -1,0 +1,102 @@
+{
+  "variables": {
+    "concise_example": {
+      "title_en": "Variables Bind Names to Objects",
+      "title_tanglish": "Variables = Object Labels (Copy Illa!)",
+      "explanation_en": "In Python, `=` does not copy a box of values for lists — it binds a name (reference) to an object in memory. Rebinding an immutable int creates a new binding, while mutating a shared list affects all aliases.",
+      "explanation_tanglish": "Python-la `=` na oru label otturadhu maari. `b = a` nu list-ku potta rendu perum same memory object-a point pannuvanga. Immutable `int`-ku pudhu object varum, aana `list` mutate pannaa rendulayum maarum!",
+      "code_example": "a = [1, 2]\nb = a          # alias to same list\nb.append(3)\nprint(a)       # [1, 2, 3] — both changed!\n\nc = a.copy()   # independent shallow copy\nc.append(4)\nprint(a, c)    # [1, 2, 3] [1, 2, 3, 4]",
+      "takeaway_en": "Use `.copy()` when you want a separate list so updates do not leak across variables.",
+      "takeaway_tanglish": "Separate list venumna `.copy()` use pannunga; illana original list-um maari pogum."
+    },
+    "trace_walkthrough": {
+      "title_en": "Step-by-Step Reference & Type Trace",
+      "title_tanglish": "Memory Trace: Type & Reassignment",
+      "explanation_en": "Always trace lines top-to-bottom. Python evaluates the RIGHT side of `=` completely before attaching the LEFT name. Remember `input()` always returns a `str` until converted.",
+      "explanation_tanglish": "Ovvoru line-ah top-to-bottom trace pannunga. Right side evaluate aagi mudinja apram dhaan left name bind aagum. `input()` eppovum string (`str`) dhaan tharum!",
+      "code_example": "x = 10\ny = x\nx = x + 5      # x rebinds to 15; y stays 10\nage = int('19') # convert str -> int before math\nprint(x, y, age + 1)  # 15 10 20",
+      "takeaway_en": "Reassigning `x` never changes `y` for immutable types like `int`, `str`, or `tuple`.",
+      "takeaway_tanglish": "Immutable types (`int`, `str`, `tuple`)-la `x` maathuna `y` maaraadhu."
+    }
+  },
+  "conditions": {
+    "concise_example": {
+      "title_en": "Branch Order & Short-Circuit Logic",
+      "title_tanglish": "if/elif Order & Truthiness",
+      "explanation_en": "An `if / elif / else` chain stops at the FIRST True branch. Always place the most specific or highest threshold condition first. Python also short-circuits `and` / `or`.",
+      "explanation_tanglish": "`if / elif / else`-la first True aagura branch mattum dhaan run aagum. Strict condition-a mela podunga. Empty list `[]`, `0`, `\"\"`, `None` ellaam Falsy!",
+      "code_example": "score = 88\nif score >= 85:\n    grade = 'A'    # matched first — chain stops!\nelif score >= 70:\n    grade = 'B'\nelse:\n    grade = 'C'\nprint(grade)       # 'A'",
+      "takeaway_en": "Check broad conditions after narrow ones, and use `==` (not `=`) for comparisons.",
+      "takeaway_tanglish": "High/strict condition-a top-la vekkunga; comparison-ku `==` use pannunga."
+    },
+    "trace_walkthrough": {
+      "title_en": "Tracing Boolean Precedence & Guard Clauses",
+      "title_tanglish": "Boolean Guard Clause Trace",
+      "explanation_en": "`not` binds tightest, then `and`, then `or`. Guard clauses with short-circuiting prevent `ZeroDivisionError` or `IndexError` before the right-hand check executes.",
+      "explanation_tanglish": "Priority order: `not` -> `and` -> `or`. First condition False-aa irundhaa `and` right side-ah skip pannidum — adhu crash avoid panna romba useful!",
+      "code_example": "nums = []\n# Safe: len(nums) > 0 is False, so nums[0] is never evaluated\nif len(nums) > 0 and nums[0] > 5:\n    print('Big head')\nelse:\n    print('Empty or small')  # Empty or small",
+      "takeaway_en": "Put safety checks (`x != 0`, `len(arr) > 0`) on the LEFT of `and`.",
+      "takeaway_tanglish": "Safety checks-ah eppovum `and`-oda left side-la podunga."
+    }
+  },
+  "loops": {
+    "concise_example": {
+      "title_en": "Loop Bounds, Accumulators & Termination",
+      "title_tanglish": "range() End Value & Accumulator",
+      "explanation_en": "`range(start, stop)` includes `start` and EXCLUDES `stop`. Initialize accumulators OUTSIDE the loop, and ensure every `while` loop updates its condition variable toward termination.",
+      "explanation_tanglish": "`range(start, stop)`-la `stop` include aagaadhu (exclusive!). Accumulator `total = 0` eppovum loop-ku veliya dhaan initialize pannanum.",
+      "code_example": "total = 0                  # initialized BEFORE loop\nfor i in range(1, 5):      # i = 1, 2, 3, 4 (NOT 5!)\n    total += i\nprint(total)               # 10",
+      "takeaway_en": "To include `n` in `range(1, ...)`, always write `range(1, n + 1)`.",
+      "takeaway_tanglish": "`n` varai venumna `range(1, n + 1)` nu ezhudhunga."
+    },
+    "trace_walkthrough": {
+      "title_en": "Dry-Run Table for break & continue",
+      "title_tanglish": "break vs continue Dry-Run",
+      "explanation_en": "`break` exits the innermost loop immediately. `continue` skips ONLY the rest of the current iteration and jumps to the next item.",
+      "explanation_tanglish": "`break` loop-aiye stop pannum. `continue` current turn-a mattum skip pannitu next value-ku pogum.",
+      "code_example": "out = []\nfor x in [1, 2, 3, 4, 5]:\n    if x == 2:\n        continue   # skip 2 only\n    if x == 5:\n        break      # stop loop\n    out.append(x)\nprint(out)         # [1, 3, 4]",
+      "takeaway_en": "Build a 2-column trace table (iteration, variables) before guessing loop outputs.",
+      "takeaway_tanglish": "Output guess pannama chinna trace table potu check pannunga."
+    }
+  },
+  "functions": {
+    "concise_example": {
+      "title_en": "return vs print & Local Scope",
+      "title_tanglish": "return vs print (Romba Important!)",
+      "explanation_en": "`print()` displays text on the console and returns `None`. `return` hands a value back to the caller so it can be stored, tested, or reused in expressions.",
+      "explanation_tanglish": "`print()` screen-la kaattum, aana caller-ku `None` dhaan thiruppi kudukum. Next calculation-ku value venumna `return` use pannunga!",
+      "code_example": "def double(n):\n    return n * 2      # reusable value!\n\nresult = double(5) + 3\nprint(result)         # 13 (would crash if double only printed!)",
+      "takeaway_en": "Every function without an executed `return` implicitly returns `None`.",
+      "takeaway_tanglish": "`return` illana Python default-aa `None` return pannum."
+    },
+    "trace_walkthrough": {
+      "title_en": "Avoiding Mutable Default Arguments",
+      "title_tanglish": "Mutable Default Trap (Interview Classic!)",
+      "explanation_en": "Default argument values are evaluated ONCE when `def` runs, not on every call. Never use `def f(items=[])` — default to `None` and create a fresh list inside the function.",
+      "explanation_tanglish": "`def f(items=[])` nu potta same list ellaa function calls-kum share aagum! Eppovum `items=None` use panni ulla `[]` create pannunga.",
+      "code_example": "def add_item(x, items=None):\n    if items is None:\n        items = []\n    items.append(x)\n    return items\n\nprint(add_item(1))    # [1]\nprint(add_item(2))    # [2] — clean!",
+      "takeaway_en": "Always guard optional collection parameters with `if param is None: param = []`.",
+      "takeaway_tanglish": "Optional list/dict parameters-ku `None` default poduradhu safe habit."
+    }
+  },
+  "recursion": {
+    "concise_example": {
+      "title_en": "Base Case + Shrinking Recursive Step",
+      "title_tanglish": "Base Case & Call Stack Flow",
+      "explanation_en": "Every recursive function needs TWO parts: (1) a **base case** that returns directly without recursing, and (2) a **recursive step** that moves strictly closer to the base case.",
+      "explanation_tanglish": "Recursion-ku 2 mukkiyamaana vishayam: (1) stop aaga oru **base case**, (2) base case kitta pogura **shrinking step**. Base case miss aana `RecursionError`!",
+      "code_example": "def fact(n):\n    if n <= 1:            # base case stops recursion\n        return 1\n    return n * fact(n - 1)  # shrinks n -> n-1\n\nprint(fact(4))            # 4 * 3 * 2 * 1 = 24",
+      "takeaway_en": "Forget to return the recursive call (`fact(n-1)` without `return`) and you get `None` / `TypeError`.",
+      "takeaway_tanglish": "Recursive call munnaadi `return` poda marandha `None` return aagum!"
+    },
+    "trace_walkthrough": {
+      "title_en": "Unwinding the Call Stack",
+      "title_tanglish": "Call Stack Push & Pop Trace",
+      "explanation_en": "Code BEFORE the recursive call runs while the stack winds **down**. Code AFTER the recursive call runs while the stack unwinds **back up** in LIFO order.",
+      "explanation_tanglish": "Recursive call-ku munnaadi ulla line keezha pogumbodhu run aagum; apram ulla line thirumbi mela varumbodhu (LIFO) run aagum!",
+      "code_example": "def countdown_echo(n):\n    if n == 0:\n        return\n    print('down', n)\n    countdown_echo(n - 1)\n    print('up', n)\n\ncountdown_echo(2)\n# Output: down 2, down 1, up 1, up 2",
+      "takeaway_en": "Draw nested stack boxes to trace recursion accurately without running code.",
+      "takeaway_tanglish": "Stack frames box-aa varanjaa recursion romba easy-aa puriyum."
+    }
+  }
+}

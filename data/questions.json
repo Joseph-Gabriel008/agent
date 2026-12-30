@@ -1,0 +1,2004 @@
+{
+  "questions": [
+    {
+      "id": "VAR_01",
+      "concept": "variables",
+      "difficulty": "core",
+      "prompt": "What does this snippet print?",
+      "code_snippet": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)",
+      "options": [
+        {
+          "id": "A",
+          "text": "[1, 2]",
+          "misconception_code": "ALIAS_VS_COPY",
+          "feedback_en": "`b = a` binds a second name to the same list object; mutating `b` mutates `a`.",
+          "feedback_tanglish": "`b = a` copy illa — same list object label. So `a`-um maari [1, 2, 3] aagum."
+        },
+        {
+          "id": "B",
+          "text": "[1, 2, 3]",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "C",
+          "text": "[3]",
+          "misconception_code": "OVERWRITE_LIST",
+          "feedback_en": "`append` adds an element to the existing list rather than replacing it.",
+          "feedback_tanglish": "`append` list-ai replace pannadhu; end-la add pannum."
+        },
+        {
+          "id": "D",
+          "text": "TypeError",
+          "misconception_code": "TYPE_CONFUSION",
+          "feedback_en": "Appending an int to a list is completely valid Python.",
+          "feedback_tanglish": "List-la int append pannradhu valid Python."
+        }
+      ],
+      "correct_option": "B",
+      "hint_en": "Does `b = a` copy a mutable list or share a reference?",
+      "hint_tanglish": "`b = a` mutable list-a copy pannudha illa same reference share pannudha?"
+    },
+    {
+      "id": "VAR_02",
+      "concept": "variables",
+      "difficulty": "core",
+      "prompt": "What does this snippet print?",
+      "code_snippet": "x = 10\ny = x\nx = 20\nprint(y)",
+      "options": [
+        {
+          "id": "A",
+          "text": "20",
+          "misconception_code": "IMMUTABLE_ALIAS",
+          "feedback_en": "Rebinding `x = 20` points `x` to a new int; `y` still points to `10`.",
+          "feedback_tanglish": "`x = 20` new object bind pannum; `y` innum 10-la dhaan irukkum."
+        },
+        {
+          "id": "B",
+          "text": "None",
+          "misconception_code": "REBIND_CLEARS",
+          "feedback_en": "Reassigning `x` never clears `y`.",
+          "feedback_tanglish": "`x` maathuna `y` None aagadhu."
+        },
+        {
+          "id": "C",
+          "text": "10",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "D",
+          "text": "NameError",
+          "misconception_code": "SCOPE_ERROR",
+          "feedback_en": "Both `x` and `y` are defined in the same scope.",
+          "feedback_tanglish": "Rendu variables-um same scope-la dhaan irukku."
+        }
+      ],
+      "correct_option": "C",
+      "hint_en": "Integers are immutable in Python — reassigning `x` only moves `x`'s label.",
+      "hint_tanglish": "Int immutable — `x` label mattum dhaan move aagum."
+    },
+    {
+      "id": "VAR_03",
+      "concept": "variables",
+      "difficulty": "core",
+      "prompt": "What is the type of `val` after `val = input('Enter age: ')` when the user types `21`?",
+      "code_snippet": "val = input('Enter age: ')\nprint(type(val))",
+      "options": [
+        {
+          "id": "A",
+          "text": "<class 'int'>",
+          "misconception_code": "INPUT_TYPE_ASSUMPTION",
+          "feedback_en": "`input()` ALWAYS returns a `str`, even if the user types digits.",
+          "feedback_tanglish": "`input()` eppovum string (`str`) dhaan return pannum."
+        },
+        {
+          "id": "B",
+          "text": "<class 'float'>",
+          "misconception_code": "INPUT_TYPE_ASSUMPTION",
+          "feedback_en": "Wrap `input()` in `int()` or `float()` to convert numeric text.",
+          "feedback_tanglish": "Number venumna `int()` or `float()` cast pannanum."
+        },
+        {
+          "id": "C",
+          "text": "<class 'object'>",
+          "misconception_code": "GENERIC_TYPE",
+          "feedback_en": "`type()` prints the most specific class: `str`.",
+          "feedback_tanglish": "`type()` exact class (`str`) kaattum."
+        },
+        {
+          "id": "D",
+          "text": "<class 'str'>",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        }
+      ],
+      "correct_option": "D",
+      "hint_en": "Recall what `input()` always returns in Python 3.",
+      "hint_tanglish": "Python 3-la `input()` default return type enna?"
+    },
+    {
+      "id": "VAR_04",
+      "concept": "variables",
+      "difficulty": "core",
+      "prompt": "What is the output of `print(x, y)`?",
+      "code_snippet": "x, y = 3, 7\nx, y = y, x\nprint(x, y)",
+      "options": [
+        {
+          "id": "A",
+          "text": "7 3",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "B",
+          "text": "7 7",
+          "misconception_code": "SWAP_SEQUENTIAL",
+          "feedback_en": "Tuple unpacking evaluates `(y, x)` first, so neither value is lost.",
+          "feedback_tanglish": "Python right side tuple first evaluate pannum; so value lose aagadhu."
+        },
+        {
+          "id": "C",
+          "text": "3 3",
+          "misconception_code": "SWAP_SEQUENTIAL",
+          "feedback_en": "Both sides are packed/unpacked simultaneously.",
+          "feedback_tanglish": "Swap simultaneous-aa nadakum."
+        },
+        {
+          "id": "D",
+          "text": "3 7",
+          "misconception_code": "SWAP_NO_EFFECT",
+          "feedback_en": "The second line swaps both bindings.",
+          "feedback_tanglish": "Second line values swap pannidum."
+        }
+      ],
+      "correct_option": "A",
+      "hint_en": "Python evaluates the entire right-hand tuple before assigning left names.",
+      "hint_tanglish": "Right side tuple first eval aagi apram dhaan left-la bind aagum."
+    },
+    {
+      "id": "VAR_05",
+      "concept": "variables",
+      "difficulty": "applied",
+      "prompt": "Which expression creates an independent shallow copy of a list `nums`?",
+      "code_snippet": "nums = [10, 20, 30]",
+      "options": [
+        {
+          "id": "A",
+          "text": "nums",
+          "misconception_code": "ALIAS_VS_COPY",
+          "feedback_en": "Assigning `nums` directly only creates another alias to the same list.",
+          "feedback_tanglish": "Direct assign same memory reference dhaan."
+        },
+        {
+          "id": "B",
+          "text": "nums.copy()",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "C",
+          "text": "list.new(nums)",
+          "misconception_code": "SYNTAX_HALLUCINATION",
+          "feedback_en": "Python lists do not have a `list.new()` method.",
+          "feedback_tanglish": "Python-la `list.new()` nu method illa."
+        },
+        {
+          "id": "D",
+          "text": "copy(nums)",
+          "misconception_code": "MISSING_IMPORT",
+          "feedback_en": "`copy()` is not a built-in function without importing the `copy` module.",
+          "feedback_tanglish": "`copy()` built-in illa; `import copy` venum."
+        }
+      ],
+      "correct_option": "B",
+      "hint_en": "Look for the built-in list method that copies elements.",
+      "hint_tanglish": "List-la irukura built-in copy method edhu?"
+    },
+    {
+      "id": "VAR_06",
+      "concept": "variables",
+      "difficulty": "core",
+      "prompt": "What is the value of `7 // 2` and `7 / 2` in Python 3?",
+      "code_snippet": "print(7 // 2, 7 / 2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "3.5 3.5",
+          "misconception_code": "DIVISION_OPERATOR",
+          "feedback_en": "`//` performs floor division (`3`), while `/` performs true float division (`3.5`).",
+          "feedback_tanglish": "`//` floor division (`3`), `/` float division (`3.5`)."
+        },
+        {
+          "id": "B",
+          "text": "3 3",
+          "misconception_code": "DIVISION_OPERATOR",
+          "feedback_en": "In Python 3, `/` always produces a float (`3.5`).",
+          "feedback_tanglish": "Python 3-la `/` eppovum float dhaan tharum."
+        },
+        {
+          "id": "C",
+          "text": "3 3.5",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "D",
+          "text": "4 3.5",
+          "misconception_code": "FLOOR_VS_ROUND",
+          "feedback_en": "`//` floors toward negative infinity (`3`), it does not round up.",
+          "feedback_tanglish": "`//` round pannadhu; floor value (3) dhaan tharum."
+        }
+      ],
+      "correct_option": "C",
+      "hint_en": "Contrast floor division `//` with true division `/`.",
+      "hint_tanglish": "`//` and `/` difference check pannunga."
+    },
+    {
+      "id": "VAR_07",
+      "concept": "variables",
+      "difficulty": "applied",
+      "prompt": "What happens when you try to run `t[0] = 99` on `t = (1, 2, 3)`?",
+      "code_snippet": "t = (1, 2, 3)\nt[0] = 99",
+      "options": [
+        {
+          "id": "A",
+          "text": "t becomes (99, 2, 3)",
+          "misconception_code": "MUTABLE_TUPLE",
+          "feedback_en": "Tuples are immutable sequences; their slots cannot be reassigned.",
+          "feedback_tanglish": "Tuple immutable — index assign panna mudiyaadhu."
+        },
+        {
+          "id": "B",
+          "text": "IndexError",
+          "misconception_code": "ERROR_TYPE_CONFUSION",
+          "feedback_en": "Index `0` exists; the error is immutability (`TypeError`).",
+          "feedback_tanglish": "Index 0 irukku; problem immutability (`TypeError`)."
+        },
+        {
+          "id": "C",
+          "text": "t becomes [99, 2, 3]",
+          "misconception_code": "AUTO_CONVERSION",
+          "feedback_en": "Python never silently converts a tuple into a list.",
+          "feedback_tanglish": "Python automatic-aa tuple-ai list-aa maathadhu."
+        },
+        {
+          "id": "D",
+          "text": "TypeError: tuple does not support item assignment",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        }
+      ],
+      "correct_option": "D",
+      "hint_en": "Can tuple elements be modified in place?",
+      "hint_tanglish": "Tuple elements-ai modify panna mudiyuma?"
+    },
+    {
+      "id": "VAR_08",
+      "concept": "variables",
+      "difficulty": "core",
+      "prompt": "What is printed by `print(bool('False'))`?",
+      "code_snippet": "print(bool('False'))",
+      "options": [
+        {
+          "id": "A",
+          "text": "True",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "B",
+          "text": "False",
+          "misconception_code": "TRUTHY_STRING_TRAP",
+          "feedback_en": "ANY non-empty string — including `'False'` — is truthy in Python!",
+          "feedback_tanglish": "Empty illadha endha string-um (even `'False'`) True dhaan!"
+        },
+        {
+          "id": "C",
+          "text": "None",
+          "misconception_code": "TRUTHY_RETURN",
+          "feedback_en": "`bool()` always returns either `True` or `False`.",
+          "feedback_tanglish": "`bool()` eppovum True/False dhaan return pannum."
+        },
+        {
+          "id": "D",
+          "text": "ValueError",
+          "misconception_code": "CAST_CONFUSION",
+          "feedback_en": "`bool()` accepts any Python object without raising ValueError.",
+          "feedback_tanglish": "`bool()` error throw pannadhu."
+        }
+      ],
+      "correct_option": "A",
+      "hint_en": "Only the empty string `''` is falsy.",
+      "hint_tanglish": "Empty string `''` mattum dhaan False."
+    },
+    {
+      "id": "VAR_09",
+      "concept": "variables",
+      "difficulty": "applied",
+      "prompt": "Which statement about `a is b` vs `a == b` is accurate?",
+      "code_snippet": "a = [1, 2]\nb = [1, 2]",
+      "options": [
+        {
+          "id": "A",
+          "text": "Both are True",
+          "misconception_code": "IS_VS_EQ",
+          "feedback_en": "`==` checks value equality; `is` checks if both names point to the exact same object.",
+          "feedback_tanglish": "`==` value check; `is` same memory object check."
+        },
+        {
+          "id": "B",
+          "text": "`a == b` is True, `a is b` is False",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "C",
+          "text": "Both are False",
+          "misconception_code": "EQ_CONFUSION",
+          "feedback_en": "Both lists contain identical elements `[1, 2]`, so `a == b` is True.",
+          "feedback_tanglish": "Elements same, so `a == b` True."
+        },
+        {
+          "id": "D",
+          "text": "`a == b` is False, `a is b` is True",
+          "misconception_code": "IS_VS_EQ",
+          "feedback_en": "Two separate list literals create two distinct objects in memory.",
+          "feedback_tanglish": "Rendu list literals separate objects create pannum."
+        }
+      ],
+      "correct_option": "B",
+      "hint_en": "Think: same content vs same memory address.",
+      "hint_tanglish": "Same value vs same memory object!"
+    },
+    {
+      "id": "VAR_10",
+      "concept": "variables",
+      "difficulty": "core",
+      "prompt": "What is the output of `print(x)`?",
+      "code_snippet": "x = 5\nx += 3 * 2\nprint(x)",
+      "options": [
+        {
+          "id": "A",
+          "text": "16",
+          "misconception_code": "OPERATOR_PRECEDENCE",
+          "feedback_en": "`3 * 2` executes first (`6`), then `5 + 6 = 11`.",
+          "feedback_tanglish": "`3 * 2 = 6` first eval aagum, apram `5 + 6 = 11`."
+        },
+        {
+          "id": "B",
+          "text": "13",
+          "misconception_code": "ARITHMETIC_TRACE",
+          "feedback_en": "Recalculate: `5 + (3 * 2) = 5 + 6 = 11`.",
+          "feedback_tanglish": "Check again: `5 + 6 = 11`."
+        },
+        {
+          "id": "C",
+          "text": "11",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "D",
+          "text": "10",
+          "misconception_code": "COMPOUND_ASSIGN",
+          "feedback_en": "`+=` adds the full right-hand expression to `x`.",
+          "feedback_tanglish": "`+=` full right side expression-ai add pannum."
+        }
+      ],
+      "correct_option": "C",
+      "hint_en": "Augmented assignment evaluates the entire RHS before adding.",
+      "hint_tanglish": "First right side full-aa eval pannunga."
+    },
+    {
+      "id": "CON_01",
+      "concept": "conditions",
+      "difficulty": "core",
+      "prompt": "What does this snippet print for `score = 92`?",
+      "code_snippet": "score = 92\nif score >= 50:\n    print('Pass')\nelif score >= 85:\n    print('Distinction')\nelse:\n    print('Retry')",
+      "options": [
+        {
+          "id": "A",
+          "text": "Distinction",
+          "misconception_code": "ELIF_ORDER_BUG",
+          "feedback_en": "`if score >= 50` matches first, so the `elif` branch is never reached!",
+          "feedback_tanglish": "`>= 50` first match aaguradhaal `elif >= 85` run aagaadhu!"
+        },
+        {
+          "id": "B",
+          "text": "Pass",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "C",
+          "text": "Pass and Distinction",
+          "misconception_code": "IF_VS_ELIF",
+          "feedback_en": "An `if / elif` chain runs at most ONE branch.",
+          "feedback_tanglish": "`if / elif` chain-la oru branch mattum dhaan run aagum."
+        },
+        {
+          "id": "D",
+          "text": "Retry",
+          "misconception_code": "CONDITION_TRACE",
+          "feedback_en": "`92 >= 50` is True, so `else` is skipped.",
+          "feedback_tanglish": "`92 >= 50` True, so `else` skip aagum."
+        }
+      ],
+      "correct_option": "B",
+      "hint_en": "An `if/elif` chain stops at the FIRST True condition.",
+      "hint_tanglish": "First True aana branch-la chain stop aagidum."
+    },
+    {
+      "id": "CON_02",
+      "concept": "conditions",
+      "difficulty": "core",
+      "prompt": "Why does `if len(arr) > 0 and arr[0] == 5:` NOT crash when `arr = []`?",
+      "code_snippet": "arr = []\nif len(arr) > 0 and arr[0] == 5:\n    print('Match')",
+      "options": [
+        {
+          "id": "A",
+          "text": "Python ignores IndexError inside if",
+          "misconception_code": "ERROR_SWALLOW_MYTH",
+          "feedback_en": "Python never ignores IndexError; short-circuiting prevents `arr[0]` from running.",
+          "feedback_tanglish": "Python IndexError ignore pannadhu; `and` right side-a eval pannaadhu."
+        },
+        {
+          "id": "B",
+          "text": "`arr[0]` returns None",
+          "misconception_code": "OUT_OF_BOUNDS_MYTH",
+          "feedback_en": "Accessing index 0 of an empty list raises `IndexError` if evaluated.",
+          "feedback_tanglish": "Empty list-la `arr[0]` run aana IndexError varum."
+        },
+        {
+          "id": "C",
+          "text": "Short-circuit evaluation stops after the left side is False",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "D",
+          "text": "`and` evaluates right-to-left",
+          "misconception_code": "EVAL_ORDER_ERROR",
+          "feedback_en": "`and` always evaluates strictly left-to-right.",
+          "feedback_tanglish": "`and` eppovum left-to-right dhaan eval aagum."
+        }
+      ],
+      "correct_option": "C",
+      "hint_en": "When the left side of `and` is False, does Python need the right side?",
+      "hint_tanglish": "`and`-la left False na right check panna thevaiya?"
+    },
+    {
+      "id": "CON_03",
+      "concept": "conditions",
+      "difficulty": "core",
+      "prompt": "What is printed by `print(True or False and False)`?",
+      "code_snippet": "print(True or False and False)",
+      "options": [
+        {
+          "id": "A",
+          "text": "False",
+          "misconception_code": "BOOL_PRECEDENCE",
+          "feedback_en": "`and` binds tighter than `or`: `True or (False and False)` = `True or False` = `True`.",
+          "feedback_tanglish": "`and` priority adhigam: `True or (False and False)` = `True`."
+        },
+        {
+          "id": "B",
+          "text": "None",
+          "misconception_code": "BOOL_RETURN",
+          "feedback_en": "Boolean logic with bool operands returns a bool.",
+          "feedback_tanglish": "Result boolean value dhaan."
+        },
+        {
+          "id": "C",
+          "text": "SyntaxError",
+          "misconception_code": "SYNTAX_CONFUSION",
+          "feedback_en": "Combining `or` and `and` without parentheses is valid Python.",
+          "feedback_tanglish": "Parentheses illaama valid Python dhaan."
+        },
+        {
+          "id": "D",
+          "text": "True",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        }
+      ],
+      "correct_option": "D",
+      "hint_en": "Precedence order: `not` > `and` > `or`.",
+      "hint_tanglish": "Priority: `not` > `and` > `or`."
+    },
+    {
+      "id": "CON_04",
+      "concept": "conditions",
+      "difficulty": "applied",
+      "prompt": "What does `print(0 or 'default')` output?",
+      "code_snippet": "print(0 or 'default')",
+      "options": [
+        {
+          "id": "A",
+          "text": "default",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "B",
+          "text": "True",
+          "misconception_code": "OR_RETURNS_BOOL",
+          "feedback_en": "Python's `or` returns the actual operand value, not just `True/False`.",
+          "feedback_tanglish": "`or` boolean illa — actual operand value return pannum!"
+        },
+        {
+          "id": "C",
+          "text": "0",
+          "misconception_code": "TRUTHY_ZERO",
+          "feedback_en": "`0` is falsy, so `or` moves on and returns `'default'`.",
+          "feedback_tanglish": "`0` falsy, so right operand `'default'` varum."
+        },
+        {
+          "id": "D",
+          "text": "False",
+          "misconception_code": "OR_RETURNS_BOOL",
+          "feedback_en": "Since `'default'` is truthy, `or` returns `'default'`.",
+          "feedback_tanglish": "`'default'` return aagum."
+        }
+      ],
+      "correct_option": "A",
+      "hint_en": "In Python, `or` returns the first truthy operand (or the last operand).",
+      "hint_tanglish": "Python `or` first truthy value-ai return pannum."
+    },
+    {
+      "id": "CON_05",
+      "concept": "conditions",
+      "difficulty": "core",
+      "prompt": "Which condition correctly checks whether `x` is strictly between 10 and 20?",
+      "code_snippet": "# Check 10 < x < 20",
+      "options": [
+        {
+          "id": "A",
+          "text": "10 < x or x < 20",
+          "misconception_code": "OR_VS_AND_RANGE",
+          "feedback_en": "Using `or` makes almost every number True! Ranges require `and`.",
+          "feedback_tanglish": "`or` potta ellaa number-um True aagidum! Range check-ku `and` venum."
+        },
+        {
+          "id": "B",
+          "text": "10 < x < 20",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "C",
+          "text": "10 <= x <= 20",
+          "misconception_code": "BOUNDARY_STRICT",
+          "feedback_en": "`<=` includes endpoints 10 and 20; 'strictly between' excludes them.",
+          "feedback_tanglish": "Strictly between na `10` & `20` include aaga koodaadhu."
+        },
+        {
+          "id": "D",
+          "text": "x > 10 and x > 20",
+          "misconception_code": "BOUNDARY_LOGIC",
+          "feedback_en": "That only matches numbers greater than 20.",
+          "feedback_tanglish": "Adhu 20-ku mela ulla numbers mattum dhaan."
+        }
+      ],
+      "correct_option": "B",
+      "hint_en": "Python supports chained comparisons just like math notation.",
+      "hint_tanglish": "Python chained comparison support pannum."
+    },
+    {
+      "id": "CON_06",
+      "concept": "conditions",
+      "difficulty": "core",
+      "prompt": "What is the bug in `if role == 'admin' or 'faculty':`?",
+      "code_snippet": "role = 'student'\nif role == 'admin' or 'faculty':\n    print('Allowed')",
+      "options": [
+        {
+          "id": "A",
+          "text": "It only matches 'admin'",
+          "misconception_code": "OR_PRECEDENCE_BUG",
+          "feedback_en": "`(role == 'admin') or ('faculty')` evaluates `'faculty'` as True for everyone!",
+          "feedback_tanglish": "`'faculty'` non-empty string eppovum True, so security bug!"
+        },
+        {
+          "id": "B",
+          "text": "It raises a TypeError",
+          "misconception_code": "TYPE_CONFUSION",
+          "feedback_en": "Python allows truthy strings in `or` without raising an error.",
+          "feedback_tanglish": "Error varaadhu; silent logic bug dhaan."
+        },
+        {
+          "id": "C",
+          "text": "Non-empty string 'faculty' is always truthy, so the condition is ALWAYS True",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "D",
+          "text": "It only matches 'faculty'",
+          "misconception_code": "OR_PRECEDENCE_BUG",
+          "feedback_en": "Write `role in ('admin', 'faculty')` instead.",
+          "feedback_tanglish": "Correct fix: `role in ('admin', 'faculty')`."
+        }
+      ],
+      "correct_option": "C",
+      "hint_en": "Parenthesize how Python parses `==` vs `or`.",
+      "hint_tanglish": "`(role == 'admin') or ('faculty')` nu parse aagudhu!"
+    },
+    {
+      "id": "CON_07",
+      "concept": "conditions",
+      "difficulty": "applied",
+      "prompt": "What does this snippet print?",
+      "code_snippet": "x = 0\nmsg = 'zero' if not x else 'non-zero'\nprint(msg)",
+      "options": [
+        {
+          "id": "A",
+          "text": "non-zero",
+          "misconception_code": "TRUTHY_ZERO",
+          "feedback_en": "`0` is falsy, so `not 0` is `True` -> `'zero'`.",
+          "feedback_tanglish": "`0` falsy; `not 0` True -> `'zero'`."
+        },
+        {
+          "id": "B",
+          "text": "True",
+          "misconception_code": "TERNARY_CONFUSION",
+          "feedback_en": "The conditional expression selects `'zero'` or `'non-zero'`.",
+          "feedback_tanglish": "Ternary expression `'zero'` select pannum."
+        },
+        {
+          "id": "C",
+          "text": "False",
+          "misconception_code": "TERNARY_CONFUSION",
+          "feedback_en": "Check `not x` when `x = 0`.",
+          "feedback_tanglish": "`x = 0` na `not x` True."
+        },
+        {
+          "id": "D",
+          "text": "zero",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        }
+      ],
+      "correct_option": "D",
+      "hint_en": "Is `0` truthy or falsy in Python?",
+      "hint_tanglish": "`0` truthy-aa falsy-aa?"
+    },
+    {
+      "id": "CON_08",
+      "concept": "conditions",
+      "difficulty": "core",
+      "prompt": "Which comparison checks if a variable `user` is `None` following PEP 8 best practice?",
+      "code_snippet": "user = None",
+      "options": [
+        {
+          "id": "A",
+          "text": "user is None",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "B",
+          "text": "user == 'None'",
+          "misconception_code": "NONE_AS_STRING",
+          "feedback_en": "`'None'` is a 4-character string, not the singleton `None`.",
+          "feedback_tanglish": "`'None'` string vera; `None` singleton vera."
+        },
+        {
+          "id": "C",
+          "text": "user = None",
+          "misconception_code": "ASSIGN_VS_COMPARE",
+          "feedback_en": "Single `=` is assignment, not comparison.",
+          "feedback_tanglish": "Single `=` assignment; comparison illa."
+        },
+        {
+          "id": "D",
+          "text": "not len(user)",
+          "misconception_code": "NONE_LENGTH_ERROR",
+          "feedback_en": "Calling `len(None)` raises a `TypeError`.",
+          "feedback_tanglish": "`len(None)` TypeError throw pannum."
+        }
+      ],
+      "correct_option": "A",
+      "hint_en": "Use identity comparison for Python's `None` singleton.",
+      "hint_tanglish": "`None`-ku eppovum `is` use pannunga."
+    },
+    {
+      "id": "CON_09",
+      "concept": "conditions",
+      "difficulty": "applied",
+      "prompt": "What does this print?",
+      "code_snippet": "n = 15\nif n % 3 == 0:\n    print('A', end='')\nif n % 5 == 0:\n    print('B', end='')",
+      "options": [
+        {
+          "id": "A",
+          "text": "A",
+          "misconception_code": "IF_VS_ELIF",
+          "feedback_en": "These are TWO separate `if` statements (not `elif`), so both run!",
+          "feedback_tanglish": "Rendu separate `if` statements irukku, so rendu-me run aagum!"
+        },
+        {
+          "id": "B",
+          "text": "AB",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "C",
+          "text": "B",
+          "misconception_code": "MODULO_TRACE",
+          "feedback_en": "15 is divisible by both 3 and 5.",
+          "feedback_tanglish": "15 rendaalayum divide aagum."
+        },
+        {
+          "id": "D",
+          "text": "Nothing",
+          "misconception_code": "MODULO_TRACE",
+          "feedback_en": "`15 % 3 == 0` and `15 % 5 == 0` are both True.",
+          "feedback_tanglish": "Both remainders 0."
+        }
+      ],
+      "correct_option": "B",
+      "hint_en": "Notice the second check is `if`, NOT `elif`.",
+      "hint_tanglish": "Second check `if` dhaan, `elif` illa!"
+    },
+    {
+      "id": "CON_10",
+      "concept": "conditions",
+      "difficulty": "core",
+      "prompt": "Which values are ALL falsy in Python?",
+      "code_snippet": "# Select the all-falsy tuple",
+      "options": [
+        {
+          "id": "A",
+          "text": "0, ' ', [], {}, None",
+          "misconception_code": "SPACE_STRING_TRUTHY",
+          "feedback_en": "A single space `' '` has length 1, so it is truthy!",
+          "feedback_tanglish": "`' '` space string truthy (length 1)!"
+        },
+        {
+          "id": "B",
+          "text": "0, '0', [], {}, None",
+          "misconception_code": "ZERO_STRING_TRUTHY",
+          "feedback_en": "The string `'0'` is non-empty, so it is truthy!",
+          "feedback_tanglish": "`'0'` non-empty string truthy!"
+        },
+        {
+          "id": "C",
+          "text": "0, '', [], {}, None",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "D",
+          "text": "-1, '', [], {}, None",
+          "misconception_code": "NEGATIVE_NUM_TRUTHY",
+          "feedback_en": "Any non-zero number (even `-1`) is truthy!",
+          "feedback_tanglish": "`-1` non-zero, so truthy!"
+        }
+      ],
+      "correct_option": "C",
+      "hint_en": "Check every string carefully: only the empty string is falsy.",
+      "hint_tanglish": "Zero-length containers and 0/None mattum dhaan falsy."
+    },
+    {
+      "id": "LOP_01",
+      "concept": "loops",
+      "difficulty": "core",
+      "prompt": "What is the output of this loop?",
+      "code_snippet": "s = 0\nfor i in range(1, 5):\n    s += i\nprint(s)",
+      "options": [
+        {
+          "id": "A",
+          "text": "15",
+          "misconception_code": "OFF_BY_ONE_RANGE",
+          "feedback_en": "`range(1, 5)` yields `1, 2, 3, 4` — it stops BEFORE `5`!",
+          "feedback_tanglish": "`range(1, 5)`-la `5` include aagaadhu: `1+2+3+4 = 10`."
+        },
+        {
+          "id": "B",
+          "text": "10",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "C",
+          "text": "4",
+          "misconception_code": "ACCUMULATOR_OVERWRITE",
+          "feedback_en": "`+=` accumulates the sum rather than assigning `i`.",
+          "feedback_tanglish": "`+=` sum pannum; overwrite pannadhu."
+        },
+        {
+          "id": "D",
+          "text": "5",
+          "misconception_code": "RANGE_STOP_VALUE",
+          "feedback_en": "We sum `1+2+3+4 = 10`, not the stop value.",
+          "feedback_tanglish": "Sum = 1+2+3+4 = 10."
+        }
+      ],
+      "correct_option": "B",
+      "hint_en": "Remember `range(start, stop)` excludes `stop`.",
+      "hint_tanglish": "`range` stop value exclusive!"
+    },
+    {
+      "id": "LOP_02",
+      "concept": "loops",
+      "difficulty": "core",
+      "prompt": "What happens if `total = 0` is placed INSIDE the `for` loop?",
+      "code_snippet": "for x in [2, 4, 6]:\n    total = 0\n    total += x\nprint(total)",
+      "options": [
+        {
+          "id": "A",
+          "text": "It prints 12",
+          "misconception_code": "ACCUMULATOR_IN_LOOP",
+          "feedback_en": "Resetting `total = 0` each turn wipes out previous sums!",
+          "feedback_tanglish": "Loop ulla `total = 0` potta ovvoru turn-um reset aagidum!"
+        },
+        {
+          "id": "B",
+          "text": "It prints 0",
+          "misconception_code": "ACCUMULATOR_TRACE",
+          "feedback_en": "On the last iteration, `total` becomes `0 + 6 = 6`.",
+          "feedback_tanglish": "Last turn `total = 6`."
+        },
+        {
+          "id": "C",
+          "text": "It prints 6 (accumulator resets every iteration)",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "D",
+          "text": "NameError",
+          "misconception_code": "SCOPE_LOOP_MYTH",
+          "feedback_en": "Variables assigned in a Python `for` loop remain accessible outside it.",
+          "feedback_tanglish": "Python loop variable veliya accessible dhaan."
+        }
+      ],
+      "correct_option": "C",
+      "hint_en": "Trace `total` across all 3 iterations.",
+      "hint_tanglish": "Ovvoru iteration-layum `total` value trace pannunga."
+    },
+    {
+      "id": "LOP_03",
+      "concept": "loops",
+      "difficulty": "core",
+      "prompt": "What does this snippet print?",
+      "code_snippet": "out = []\nfor i in range(5):\n    if i == 2:\n        continue\n    if i == 4:\n        break\n    out.append(i)\nprint(out)",
+      "options": [
+        {
+          "id": "A",
+          "text": "[0, 1]",
+          "misconception_code": "CONTINUE_AS_BREAK",
+          "feedback_en": "`continue` skips only `i == 2`; it does not stop the loop!",
+          "feedback_tanglish": "`continue` 2-ai mattum skip pannum; loop stop pannadhu!"
+        },
+        {
+          "id": "B",
+          "text": "[0, 1, 3, 4]",
+          "misconception_code": "BREAK_INCLUDES",
+          "feedback_en": "`break` runs BEFORE `out.append(4)`.",
+          "feedback_tanglish": "`break` append-ku munnaadi execute aagum."
+        },
+        {
+          "id": "C",
+          "text": "[0, 1, 2, 3]",
+          "misconception_code": "CONTINUE_IGNORED",
+          "feedback_en": "When `i == 2`, `continue` jumps past `append(2)`.",
+          "feedback_tanglish": "`i == 2` skip aagum."
+        },
+        {
+          "id": "D",
+          "text": "[0, 1, 3]",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        }
+      ],
+      "correct_option": "D",
+      "hint_en": "Distinguish skipping one turn (`continue`) from exiting (`break`).",
+      "hint_tanglish": "`continue` = skip turn; `break` = exit loop."
+    },
+    {
+      "id": "LOP_04",
+      "concept": "loops",
+      "difficulty": "applied",
+      "prompt": "Why does this `while` loop never terminate?",
+      "code_snippet": "i = 1\nwhile i <= 5:\n    if i % 2 == 0:\n        continue\n    i += 1",
+      "options": [
+        {
+          "id": "A",
+          "text": "When `i` reaches 2, `continue` skips `i += 1` forever",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "B",
+          "text": "`while` cannot use `continue`",
+          "misconception_code": "SYNTAX_MYTH",
+          "feedback_en": "`continue` is valid in `while`, but updates must run before it.",
+          "feedback_tanglish": "`while`-la `continue` valid, aana increment skip aaga koodaadhu."
+        },
+        {
+          "id": "C",
+          "text": "`1 <= 5` is never False",
+          "misconception_code": "CONDITION_STATIC",
+          "feedback_en": "`i` starts at 1 and increments to 2 before getting stuck.",
+          "feedback_tanglish": "2-la stuck aagum."
+        },
+        {
+          "id": "D",
+          "text": "Missing `break` statement",
+          "misconception_code": "BREAK_REQUIRED_MYTH",
+          "feedback_en": "A loop terminates naturally whenever its condition becomes False.",
+          "feedback_tanglish": "`break` compulsory illa; condition False aana podhum."
+        }
+      ],
+      "correct_option": "A",
+      "hint_en": "Trace what happens specifically when `i == 2`.",
+      "hint_tanglish": "`i == 2` aagumbodhu enna nadakum nu trace pannunga."
+    },
+    {
+      "id": "LOP_05",
+      "concept": "loops",
+      "difficulty": "core",
+      "prompt": "How many times does `for i in range(0, 10, 3):` execute?",
+      "code_snippet": "for i in range(0, 10, 3):\n    print(i)",
+      "options": [
+        {
+          "id": "A",
+          "text": "3 times (0, 3, 6)",
+          "misconception_code": "RANGE_STEP_OFF_BY_ONE",
+          "feedback_en": "`9` is still strictly less than `10`, so `9` IS included!",
+          "feedback_tanglish": "`9 < 10`, so 9-um include aagum (4 times)."
+        },
+        {
+          "id": "B",
+          "text": "4 times (0, 3, 6, 9)",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "C",
+          "text": "5 times (0, 3, 6, 9, 12)",
+          "misconception_code": "RANGE_EXCEEDS_STOP",
+          "feedback_en": "`12` is not `< 10`.",
+          "feedback_tanglish": "`12` stop value-ai thaandidum."
+        },
+        {
+          "id": "D",
+          "text": "10 times",
+          "misconception_code": "RANGE_IGNORES_STEP",
+          "feedback_en": "The 3rd argument is the step size (`3`).",
+          "feedback_tanglish": "3rd argument step size!"
+        }
+      ],
+      "correct_option": "B",
+      "hint_en": "List every value starting at 0, adding 3, stopping strictly before 10.",
+      "hint_tanglish": "0, 3, 6, 9 — 10-ku kulla ethana values?"
+    },
+    {
+      "id": "LOP_06",
+      "concept": "loops",
+      "difficulty": "applied",
+      "prompt": "In Python, when does a `for ... else:` block execute?",
+      "code_snippet": "for x in items:\n    if x == target:\n        break\nelse:\n    print('Not found')",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only when `items` is empty",
+          "misconception_code": "FOR_ELSE_MYTH",
+          "feedback_en": "It runs whenever no `break` occurs — empty list is just one case.",
+          "feedback_tanglish": "`break` nadakkalana eppovum `else` run aagum."
+        },
+        {
+          "id": "B",
+          "text": "After every iteration where `if` is False",
+          "misconception_code": "ELSE_INDENT_CONFUSION",
+          "feedback_en": "Notice `else` aligns with `for`, not `if`!",
+          "feedback_tanglish": "`else` align aaguradhu `for` kooda, `if` kooda illa!"
+        },
+        {
+          "id": "C",
+          "text": "Only if the loop finishes normally without hitting `break`",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "D",
+          "text": "Only when `break` runs",
+          "misconception_code": "FOR_ELSE_INVERTED",
+          "feedback_en": "Think of `for...else` as 'no-break' clause.",
+          "feedback_tanglish": "`break` illama loop mudinjaa dhaan run aagum."
+        }
+      ],
+      "correct_option": "C",
+      "hint_en": "Read `for ... else` as 'if no break happened'.",
+      "hint_tanglish": "`for ... else` = 'no break happened'."
+    },
+    {
+      "id": "LOP_07",
+      "concept": "loops",
+      "difficulty": "core",
+      "prompt": "What does `print(count)` output?",
+      "code_snippet": "count = 0\nfor i in range(3):\n    for j in range(4):\n        count += 1\nprint(count)",
+      "options": [
+        {
+          "id": "A",
+          "text": "7",
+          "misconception_code": "NESTED_LOOP_ADD",
+          "feedback_en": "Nested loops MULTIPLY iterations: `3 × 4 = 12`, not `3 + 4`.",
+          "feedback_tanglish": "Nested loop multiply pannum: `3 × 4 = 12`."
+        },
+        {
+          "id": "B",
+          "text": "6",
+          "misconception_code": "NESTED_LOOP_OFF",
+          "feedback_en": "Count 3 outer × 4 inner = 12.",
+          "feedback_tanglish": "3 outer × 4 inner = 12."
+        },
+        {
+          "id": "C",
+          "text": "16",
+          "misconception_code": "NESTED_LOOP_SQUARE",
+          "feedback_en": "Inner loop runs 4 times, outer runs 3 times.",
+          "feedback_tanglish": "3 × 4 = 12."
+        },
+        {
+          "id": "D",
+          "text": "12",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        }
+      ],
+      "correct_option": "D",
+      "hint_en": "For each of the 3 outer steps, the inner loop runs 4 times.",
+      "hint_tanglish": "Ovvoru outer turn-kum inner 4 times run aagum."
+    },
+    {
+      "id": "LOP_08",
+      "concept": "loops",
+      "difficulty": "applied",
+      "prompt": "Why is mutating a list while iterating directly over it (`for x in nums: nums.remove(x)`) risky?",
+      "code_snippet": "nums = [2, 2, 4]\nfor x in nums:\n    if x == 2:\n        nums.remove(x)\nprint(nums)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Removing items shifts indices left, causing the iterator to skip the next element",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "B",
+          "text": "Python locks the list during iteration",
+          "misconception_code": "ITERATOR_LOCK_MYTH",
+          "feedback_en": "Python does not lock lists during `for`; indices silently shift.",
+          "feedback_tanglish": "List lock aagadhu; index shift aagi elements skip aagum."
+        },
+        {
+          "id": "C",
+          "text": "It always deletes all matching items safely",
+          "misconception_code": "MUTATE_ITER_BUG",
+          "feedback_en": "Try tracing `[2, 2, 4]`: the second `2` gets skipped and remains!",
+          "feedback_tanglish": "`[2, 2, 4]`-la second `2` skip aagidum!"
+        },
+        {
+          "id": "D",
+          "text": "It always causes an infinite loop",
+          "misconception_code": "MUTATE_INFINITE",
+          "feedback_en": "Shrinking a list usually skips elements rather than looping forever.",
+          "feedback_tanglish": "Shrink panna skip dhaan aagum."
+        }
+      ],
+      "correct_option": "A",
+      "hint_en": "Use a list comprehension `[x for x in nums if x != 2]` instead.",
+      "hint_tanglish": "Safe fix: new list via comprehension."
+    },
+    {
+      "id": "LOP_09",
+      "concept": "loops",
+      "difficulty": "core",
+      "prompt": "Which snippet cleanly iterates over both index AND value?",
+      "code_snippet": "topics = ['vars', 'loops', 'funcs']",
+      "options": [
+        {
+          "id": "A",
+          "text": "for idx, topic in topics:",
+          "misconception_code": "MISSING_ENUMERATE",
+          "feedback_en": "Iterating a list of strings yields strings, not `(index, value)` pairs.",
+          "feedback_tanglish": "List direct iterate panna string dhaan kidaikum; `enumerate()` venum."
+        },
+        {
+          "id": "B",
+          "text": "for idx, topic in enumerate(topics):",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "C",
+          "text": "for idx, topic in range(topics):",
+          "misconception_code": "RANGE_ON_LIST",
+          "feedback_en": "`range()` requires an integer length, not a list.",
+          "feedback_tanglish": "`range()` int dhaan edukum."
+        },
+        {
+          "id": "D",
+          "text": "for idx in len(topics):",
+          "misconception_code": "LEN_NOT_ITERABLE",
+          "feedback_en": "`len(topics)` returns an `int`, which is not iterable.",
+          "feedback_tanglish": "`int` iterable illa; `range(len(...))` venum."
+        }
+      ],
+      "correct_option": "B",
+      "hint_en": "Recall the built-in helper that pairs indices with elements.",
+      "hint_tanglish": "Index + value rendum thara built-in function edhu?"
+    },
+    {
+      "id": "LOP_10",
+      "concept": "loops",
+      "difficulty": "core",
+      "prompt": "What is the output of `print(list(range(5, 1, -2)))`?",
+      "code_snippet": "print(list(range(5, 1, -2)))",
+      "options": [
+        {
+          "id": "A",
+          "text": "[5, 3, 1]",
+          "misconception_code": "OFF_BY_ONE_RANGE",
+          "feedback_en": "Stop value `1` is excluded even when stepping downward!",
+          "feedback_tanglish": "Negative step-layum stop value `1` exclusive!"
+        },
+        {
+          "id": "B",
+          "text": "[]",
+          "misconception_code": "NEG_STEP_MYTH",
+          "feedback_en": "Negative step works properly when `start > stop`.",
+          "feedback_tanglish": "`start > stop` na negative step work aagum."
+        },
+        {
+          "id": "C",
+          "text": "[5, 3]",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "D",
+          "text": "[3, 1]",
+          "misconception_code": "RANGE_START_EXCLUDED",
+          "feedback_en": "`start` (`5`) is always included first.",
+          "feedback_tanglish": "`start` value always included."
+        }
+      ],
+      "correct_option": "C",
+      "hint_en": "Start at 5, subtract 2, stop strictly above 1.",
+      "hint_tanglish": "5, 3... next 1 stop value (exclude)."
+    },
+    {
+      "id": "FUN_01",
+      "concept": "functions",
+      "difficulty": "core",
+      "prompt": "What happens when you run this snippet?",
+      "code_snippet": "def add(a, b):\n    print(a + b)\n\nres = add(2, 3) + 10",
+      "options": [
+        {
+          "id": "A",
+          "text": "res becomes 15",
+          "misconception_code": "RETURN_VS_PRINT",
+          "feedback_en": "`print()` shows `5` on screen but returns `None`!",
+          "feedback_tanglish": "`print()` screen-la kaattum, `None` return pannum -> TypeError!"
+        },
+        {
+          "id": "B",
+          "text": "TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "C",
+          "text": "res becomes 10",
+          "misconception_code": "NONE_AS_ZERO",
+          "feedback_en": "`None` does not behave like `0` in arithmetic.",
+          "feedback_tanglish": "`None` zero illa."
+        },
+        {
+          "id": "D",
+          "text": "SyntaxError",
+          "misconception_code": "SYNTAX_CONFUSION",
+          "feedback_en": "The syntax is valid; the bug happens at runtime when adding `None + 10`.",
+          "feedback_tanglish": "Syntax valid; runtime-la TypeError varum."
+        }
+      ],
+      "correct_option": "B",
+      "hint_en": "What does a function return if it has no `return` statement?",
+      "hint_tanglish": "`return` illadha function enna return pannum?"
+    },
+    {
+      "id": "FUN_02",
+      "concept": "functions",
+      "difficulty": "applied",
+      "prompt": "What does this classic Python snippet print?",
+      "code_snippet": "def add_tag(tag, tags=[]):\n    tags.append(tag)\n    return tags\n\nprint(add_tag('a'))\nprint(add_tag('b'))",
+      "options": [
+        {
+          "id": "A",
+          "text": "['a'] then ['b']",
+          "misconception_code": "MUTABLE_DEFAULT_ARG",
+          "feedback_en": "Default list `[]` is created ONCE at function definition and shared across calls!",
+          "feedback_tanglish": "Default `[]` oru murai dhaan create aagum; ellaa call-kum share aagum!"
+        },
+        {
+          "id": "B",
+          "text": "['a'] then ['b', 'a']",
+          "misconception_code": "ORDER_ERROR",
+          "feedback_en": "`append` adds `'b'` at the end of the shared list.",
+          "feedback_tanglish": "`append` end-la add pannum."
+        },
+        {
+          "id": "C",
+          "text": "['a'] then ['a', 'b']",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "D",
+          "text": "TypeError",
+          "misconception_code": "DEFAULT_ARG_MYTH",
+          "feedback_en": "Python permits mutable defaults syntactically (which is why it's a trap!).",
+          "feedback_tanglish": "Syntax error illa — silent bug trap!"
+        }
+      ],
+      "correct_option": "C",
+      "hint_en": "Always default mutable parameters to `None` and initialize inside.",
+      "hint_tanglish": "Safe pattern: `tags=None`, then `if tags is None: tags = []`."
+    },
+    {
+      "id": "FUN_03",
+      "concept": "functions",
+      "difficulty": "core",
+      "prompt": "What does this snippet print?",
+      "code_snippet": "x = 100\ndef change():\n    x = 5\nchange()\nprint(x)",
+      "options": [
+        {
+          "id": "A",
+          "text": "5",
+          "misconception_code": "LOCAL_VS_GLOBAL_SCOPE",
+          "feedback_en": "Assigning `x = 5` inside `change()` creates a LOCAL variable; global `x` stays `100`.",
+          "feedback_tanglish": "Function ulla `x = 5` local variable; global `x` maaraadhu!"
+        },
+        {
+          "id": "B",
+          "text": "UnboundLocalError",
+          "misconception_code": "SCOPE_READ_VS_WRITE",
+          "feedback_en": "UnboundLocalError only happens if you read `x` BEFORE assigning it locally.",
+          "feedback_tanglish": "Assign pannuradhuku munnaadi read panna dhaan UnboundLocalError."
+        },
+        {
+          "id": "C",
+          "text": "None",
+          "misconception_code": "SCOPE_CLEAR",
+          "feedback_en": "Calling a function without return does not overwrite global variables.",
+          "feedback_tanglish": "Global `x` safe-aa 100 dhaan."
+        },
+        {
+          "id": "D",
+          "text": "100",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        }
+      ],
+      "correct_option": "D",
+      "hint_en": "Does assigning inside a function modify a global variable without `global` or `return`?",
+      "hint_tanglish": "Function ulla assignment global variable-a maathuma?"
+    },
+    {
+      "id": "FUN_04",
+      "concept": "functions",
+      "difficulty": "core",
+      "prompt": "What does `print(f(2, 3))` return when a `return` exits early?",
+      "code_snippet": "def f(a, b):\n    if a < b:\n        return a\n    return b\n    print('done')",
+      "options": [
+        {
+          "id": "A",
+          "text": "Returns 2; `print('done')` is unreachable dead code",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "B",
+          "text": "Prints 'done' and returns 2",
+          "misconception_code": "CODE_AFTER_RETURN",
+          "feedback_en": "Once `return` executes, the function exits immediately!",
+          "feedback_tanglish": "`return` execute aana udane function exit aagidum."
+        },
+        {
+          "id": "C",
+          "text": "Returns 3",
+          "misconception_code": "CONDITION_TRACE",
+          "feedback_en": "`2 < 3` is True, so it returns `a` (`2`).",
+          "feedback_tanglish": "`2 < 3` True -> `2` return aagum."
+        },
+        {
+          "id": "D",
+          "text": "SyntaxError",
+          "misconception_code": "UNREACHABLE_SYNTAX",
+          "feedback_en": "Unreachable code after `return` is legal Python syntax, just dead code.",
+          "feedback_tanglish": "Syntax valid, aana run aagaadhu."
+        }
+      ],
+      "correct_option": "A",
+      "hint_en": "Execution leaves a function immediately at the first executed `return`.",
+      "hint_tanglish": "First `return`-oda function exit aagum."
+    },
+    {
+      "id": "FUN_05",
+      "concept": "functions",
+      "difficulty": "applied",
+      "prompt": "What happens if you call `greet('Maya', greeting='Vanakkam')`?",
+      "code_snippet": "def greet(name, greeting='Hello'):\n    return f'{greeting}, {name}'",
+      "options": [
+        {
+          "id": "A",
+          "text": "TypeError: too many arguments",
+          "misconception_code": "DEFAULT_OVERRIDE",
+          "feedback_en": "Default parameters can be overridden positionally or by keyword.",
+          "feedback_tanglish": "Keyword moolam default value override pannalam."
+        },
+        {
+          "id": "B",
+          "text": "Returns 'Vanakkam, Maya'",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "C",
+          "text": "Returns 'Hello, Maya'",
+          "misconception_code": "DEFAULT_LOCKED",
+          "feedback_en": "The caller's value `'Vanakkam'` overrides `'Hello'`.",
+          "feedback_tanglish": "Passed argument default-a override pannum."
+        },
+        {
+          "id": "D",
+          "text": "SyntaxError",
+          "misconception_code": "KW_ORDER_MYTH",
+          "feedback_en": "Positional arguments BEFORE keyword arguments are completely valid.",
+          "feedback_tanglish": "Positional first, keyword second — valid!"
+        }
+      ],
+      "correct_option": "B",
+      "hint_en": "Positional before keyword is valid syntax.",
+      "hint_tanglish": "Positional first, keyword next — ok!"
+    },
+    {
+      "id": "FUN_06",
+      "concept": "functions",
+      "difficulty": "core",
+      "prompt": "What type is returned by `def stats(): return 10, 20`?",
+      "code_snippet": "def stats():\n    return 10, 20\nprint(type(stats()))",
+      "options": [
+        {
+          "id": "A",
+          "text": "<class 'list'>",
+          "misconception_code": "MULTI_RETURN_TYPE",
+          "feedback_en": "Comma-separated return values are automatically packed into a `tuple`.",
+          "feedback_tanglish": "Multiple return values tuple-aa pack aagum."
+        },
+        {
+          "id": "B",
+          "text": "<class 'int'>",
+          "misconception_code": "MULTI_RETURN_LAST",
+          "feedback_en": "Both values are preserved inside a tuple.",
+          "feedback_tanglish": "Rendu value-um tuple-la varum."
+        },
+        {
+          "id": "C",
+          "text": "<class 'tuple'>",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "D",
+          "text": "SyntaxError",
+          "misconception_code": "MULTI_RETURN_MYTH",
+          "feedback_en": "Python natively supports returning multiple values.",
+          "feedback_tanglish": "Python multi-return support pannum."
+        }
+      ],
+      "correct_option": "C",
+      "hint_en": "Commas create a tuple in Python.",
+      "hint_tanglish": "Comma separated return = tuple."
+    },
+    {
+      "id": "FUN_07",
+      "concept": "functions",
+      "difficulty": "applied",
+      "prompt": "What happens when you define `def f(a=1, b): return a + b`?",
+      "code_snippet": "def f(a=1, b):\n    return a + b",
+      "options": [
+        {
+          "id": "A",
+          "text": "Returns 1 + b",
+          "misconception_code": "PARAM_ORDER_BUG",
+          "feedback_en": "All required (non-default) parameters must appear BEFORE default ones.",
+          "feedback_tanglish": "Non-default parameter eppovum default parameter-ku munnaadi varanum!"
+        },
+        {
+          "id": "B",
+          "text": "b defaults to 0",
+          "misconception_code": "AUTO_DEFAULT_MYTH",
+          "feedback_en": "Python never invents a default value for `b`.",
+          "feedback_tanglish": "`b`-ku default auto-assign aagaadhu."
+        },
+        {
+          "id": "C",
+          "text": "b defaults to None",
+          "misconception_code": "AUTO_DEFAULT_MYTH",
+          "feedback_en": "You must explicitly write `b=None` if desired.",
+          "feedback_tanglish": "Explicit-aa `b=None` ezhudhanum."
+        },
+        {
+          "id": "D",
+          "text": "SyntaxError: parameter without a default follows parameter with a default",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        }
+      ],
+      "correct_option": "D",
+      "hint_en": "Check parameter ordering rules in Python function definitions.",
+      "hint_tanglish": "Required params first, default params last."
+    },
+    {
+      "id": "FUN_08",
+      "concept": "functions",
+      "difficulty": "core",
+      "prompt": "What does `print(apply(lambda n: n * 3, 4))` print?",
+      "code_snippet": "def apply(fn, val):\n    return fn(val)\nprint(apply(lambda n: n * 3, 4))",
+      "options": [
+        {
+          "id": "A",
+          "text": "12",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "B",
+          "text": "4",
+          "misconception_code": "FIRST_CLASS_FUNC",
+          "feedback_en": "Functions and lambdas are first-class objects and can be passed & invoked.",
+          "feedback_tanglish": "Function-ai argument-aa pass panni call pannalam -> 12."
+        },
+        {
+          "id": "C",
+          "text": "TypeError",
+          "misconception_code": "FIRST_CLASS_FUNC",
+          "feedback_en": "Python supports higher-order functions directly.",
+          "feedback_tanglish": "Higher-order functions Python-la valid."
+        },
+        {
+          "id": "D",
+          "text": "16",
+          "misconception_code": "ARITHMETIC_ERROR",
+          "feedback_en": "`4 * 3 = 12`.",
+          "feedback_tanglish": "`4 * 3 = 12`."
+        }
+      ],
+      "correct_option": "A",
+      "hint_en": "Substitute `fn` with `lambda n: n * 3` and call `fn(4)`.",
+      "hint_tanglish": "`fn(4)` = `4 * 3 = 12`."
+    },
+    {
+      "id": "FUN_09",
+      "concept": "functions",
+      "difficulty": "applied",
+      "prompt": "In this snippet, what does `x += 1` inside `inc()` raise?",
+      "code_snippet": "x = 10\ndef inc():\n    x += 1\ninc()",
+      "options": [
+        {
+          "id": "A",
+          "text": "Updates global x to 11",
+          "misconception_code": "LOCAL_VS_GLOBAL_SCOPE",
+          "feedback_en": "Because `x` is assigned in `inc()`, Python treats `x` as local, so reading it first fails.",
+          "feedback_tanglish": "Function ulla assign irukkuradhaal Python `x`-ai local-aa paakkum -> UnboundLocalError!"
+        },
+        {
+          "id": "B",
+          "text": "UnboundLocalError",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "C",
+          "text": "Returns 11 cleanly",
+          "misconception_code": "SCOPE_IMPLICIT_GLOBAL",
+          "feedback_en": "You should pass `x` as a parameter and `return x + 1` instead.",
+          "feedback_tanglish": "Best fix: parameter pass panni return pannunga."
+        },
+        {
+          "id": "D",
+          "text": "ZeroDivisionError",
+          "misconception_code": "ERROR_TYPE_CONFUSION",
+          "feedback_en": "No division occurs here.",
+          "feedback_tanglish": "Division illa."
+        }
+      ],
+      "correct_option": "B",
+      "hint_en": "`x += 1` both reads and assigns `x` inside `inc()`.",
+      "hint_tanglish": "`x += 1` read + assign both pannudhu!"
+    },
+    {
+      "id": "FUN_10",
+      "concept": "functions",
+      "difficulty": "core",
+      "prompt": "Why is passing values via parameters and `return` preferred over mutating globals?",
+      "code_snippet": "# Clean software design principle",
+      "options": [
+        {
+          "id": "A",
+          "text": "Parameters run 100x faster than globals",
+          "misconception_code": "PERF_MYTH",
+          "feedback_en": "The main advantage is clarity, modularity, and testability — not a 100x speedup.",
+          "feedback_tanglish": "Main benefit testability & clean design."
+        },
+        {
+          "id": "B",
+          "text": "Python forbids reading globals inside functions",
+          "misconception_code": "GLOBAL_READ_MYTH",
+          "feedback_en": "Python permits reading globals; it's mutation that creates hidden coupling.",
+          "feedback_tanglish": "Read pannalaam; hidden mutation dhaan bug create pannum."
+        },
+        {
+          "id": "C",
+          "text": "Functions stay predictable, reusable, and easier to unit-test",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "D",
+          "text": "Unit tests cannot import modules with globals",
+          "misconception_code": "IMPORT_MYTH",
+          "feedback_en": "Tests can import modules, but hidden global state makes tests flaky.",
+          "feedback_tanglish": "Global state tests-ai flaky aakkum."
+        }
+      ],
+      "correct_option": "C",
+      "hint_en": "Think about debugging and testing functions in isolation.",
+      "hint_tanglish": "Hidden state illana debugging romba easy."
+    },
+    {
+      "id": "REC_01",
+      "concept": "recursion",
+      "difficulty": "core",
+      "prompt": "What happens when you call `countdown(3)` on this function?",
+      "code_snippet": "def countdown(n):\n    print(n)\n    countdown(n - 1)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Prints 3, 2, 1, 0 and stops",
+          "misconception_code": "MISSING_BASE_CASE",
+          "feedback_en": "Without `if n <= 0: return`, Python keeps recursing into negatives until hitting the stack limit!",
+          "feedback_tanglish": "Base case illana negative numbers-ku poitte irundhu RecursionError varum!"
+        },
+        {
+          "id": "B",
+          "text": "RecursionError (no base case to stop recursion)",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "C",
+          "text": "Prints 3 only",
+          "misconception_code": "RECURSION_NO_LOOP",
+          "feedback_en": "It calls itself repeatedly until Python raises `RecursionError`.",
+          "feedback_tanglish": "Adhu stop aagaama call pannum."
+        },
+        {
+          "id": "D",
+          "text": "Returns None cleanly",
+          "misconception_code": "MISSING_BASE_CASE",
+          "feedback_en": "It never reaches a return path.",
+          "feedback_tanglish": "Return path-e illa."
+        }
+      ],
+      "correct_option": "B",
+      "hint_en": "Check whether there is any condition that stops calling `countdown`.",
+      "hint_tanglish": "Stop aaga base case irukka nu paarunga!"
+    },
+    {
+      "id": "REC_02",
+      "concept": "recursion",
+      "difficulty": "core",
+      "prompt": "What does `fact(4)` return here?",
+      "code_snippet": "def fact(n):\n    if n <= 1:\n        return 1\n    n * fact(n - 1)",
+      "options": [
+        {
+          "id": "A",
+          "text": "24",
+          "misconception_code": "FORGOT_RETURN_RECURSE",
+          "feedback_en": "The recursive line forgot `return`! `fact(1)` returns `1`, `fact(2)` returns `None`, then `3 * None` crashes!",
+          "feedback_tanglish": "`return n * fact(n - 1)` poda marandhadhaal `None` return aagi TypeError!"
+        },
+        {
+          "id": "B",
+          "text": "1",
+          "misconception_code": "BASE_CASE_ONLY",
+          "feedback_en": "`fact(4)` computes `4 * fact(3)`, where `fact(3)` returns `None`.",
+          "feedback_tanglish": "`fact(2)` returns `None`."
+        },
+        {
+          "id": "C",
+          "text": "TypeError: unsupported operand type(s) for *: 'int' and 'NoneType'",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "D",
+          "text": "RecursionError",
+          "misconception_code": "MISSING_BASE_CASE",
+          "feedback_en": "There IS a base case (`n <= 1`); the bug is the missing `return` keyword.",
+          "feedback_tanglish": "Base case irukku; `return` keyword missing!"
+        }
+      ],
+      "correct_option": "C",
+      "hint_en": "Trace the return value of `fact(2)` carefully.",
+      "hint_tanglish": "`fact(2)` enna return pannum nu trace pannunga."
+    },
+    {
+      "id": "REC_03",
+      "concept": "recursion",
+      "difficulty": "core",
+      "prompt": "What is the exact output of `echo(3)`?",
+      "code_snippet": "def echo(n):\n    if n == 0:\n        return\n    print(n, end=' ')\n    echo(n - 1)\n    print(n, end=' ')\necho(3)",
+      "options": [
+        {
+          "id": "A",
+          "text": "3 2 1 2 3 ",
+          "misconception_code": "STACK_UNWIND_ERROR",
+          "feedback_en": "Frame `n=1` prints `1` before `echo(0)` AND prints `1` again right after `echo(0)` returns!",
+          "feedback_tanglish": "`n=1` frame rendu murai `1` print pannum."
+        },
+        {
+          "id": "B",
+          "text": "3 2 1 ",
+          "misconception_code": "IGNORES_POST_CALL",
+          "feedback_en": "Code after the recursive call runs as the stack unwinds!",
+          "feedback_tanglish": "Recursive call apram ulla line unwind aagumbodhu run aagum."
+        },
+        {
+          "id": "C",
+          "text": "1 2 3 ",
+          "misconception_code": "IGNORES_PRE_CALL",
+          "feedback_en": "Code before the recursive call prints `3 2 1` first.",
+          "feedback_tanglish": "First down-la `3 2 1`, apram up-la `1 2 3`."
+        },
+        {
+          "id": "D",
+          "text": "3 2 1 1 2 3 ",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        }
+      ],
+      "correct_option": "D",
+      "hint_en": "Draw each stack frame with pre-call and post-call prints.",
+      "hint_tanglish": "Stack down print, then stack up print!"
+    },
+    {
+      "id": "REC_04",
+      "concept": "recursion",
+      "difficulty": "applied",
+      "prompt": "Why does `sum_to(n)` fail when called with `sum_to(3)`?",
+      "code_snippet": "def sum_to(n):\n    if n == 0:\n        return 0\n    return n + sum_to(n + 1)",
+      "options": [
+        {
+          "id": "A",
+          "text": "RecursionError — recursive step moves AWAY from the base case",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "B",
+          "text": "Returns 6",
+          "misconception_code": "WRONG_STEP_DIRECTION",
+          "feedback_en": "`n + 1` grows (`3 -> 4 -> 5...`) and never reaches `n == 0`!",
+          "feedback_tanglish": "`n + 1` base case 0-ku kitta pola; thooram pogudhu -> RecursionError!"
+        },
+        {
+          "id": "C",
+          "text": "Returns 0",
+          "misconception_code": "STEP_DIRECTION",
+          "feedback_en": "It never reaches `n == 0`.",
+          "feedback_tanglish": "0-a eppovum reach pannaadhu."
+        },
+        {
+          "id": "D",
+          "text": "SyntaxError",
+          "misconception_code": "SYNTAX_CONFUSION",
+          "feedback_en": "Valid syntax, broken termination logic.",
+          "feedback_tanglish": "Syntax valid; logic bug."
+        }
+      ],
+      "correct_option": "A",
+      "hint_en": "Does `n + 1` get closer to `0` or farther away?",
+      "hint_tanglish": "`n + 1` 0-ku kitta pogudha illa thoorama pogudha?"
+    },
+    {
+      "id": "REC_05",
+      "concept": "recursion",
+      "difficulty": "core",
+      "prompt": "What is the time complexity of naive recursive Fibonacci `fib(n)`?",
+      "code_snippet": "def fib(n):\n    if n <= 1: return n\n    return fib(n-1) + fib(n-2)",
+      "options": [
+        {
+          "id": "A",
+          "text": "O(n) linear time",
+          "misconception_code": "NAIVE_FIB_COMPLEXITY",
+          "feedback_en": "Each call spawns two calls, recomputing `fib(k)` exponentially many times!",
+          "feedback_tanglish": "Ovvoru call-um 2 branches spawn pannum -> exponential O(2^n)!"
+        },
+        {
+          "id": "B",
+          "text": "O(2^n) exponential time due to repeated subproblems",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "C",
+          "text": "O(log n) logarithmic time",
+          "misconception_code": "LOG_CONFUSION",
+          "feedback_en": "`n - 1` does not halve the input size.",
+          "feedback_tanglish": "Input half aagala, so log n illa."
+        },
+        {
+          "id": "D",
+          "text": "O(1) constant time",
+          "misconception_code": "CONST_CONFUSION",
+          "feedback_en": "Work grows steeply with `n`.",
+          "feedback_tanglish": "Constant illa; exponential."
+        }
+      ],
+      "correct_option": "B",
+      "hint_en": "Sketch the recursion tree for `fib(5)` — notice duplicate calls.",
+      "hint_tanglish": "`fib(5)` tree varanjaa duplicate calls theriyum."
+    },
+    {
+      "id": "REC_06",
+      "concept": "recursion",
+      "difficulty": "applied",
+      "prompt": "Which data structure does Python use under the hood to track active recursive calls?",
+      "code_snippet": "# Runtime execution model",
+      "options": [
+        {
+          "id": "A",
+          "text": "FIFO queue",
+          "misconception_code": "STACK_VS_QUEUE",
+          "feedback_en": "The most recently invoked function frame must finish and return first (LIFO).",
+          "feedback_tanglish": "Last call aana function dhaan first mudiyum (LIFO stack)."
+        },
+        {
+          "id": "B",
+          "text": "Binary search tree",
+          "misconception_code": "DS_CONFUSION",
+          "feedback_en": "Function activation records are pushed/popped on a stack.",
+          "feedback_tanglish": "Activation frames stack-la store aagum."
+        },
+        {
+          "id": "C",
+          "text": "Call stack (LIFO — Last In, First Out)",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "D",
+          "text": "Hash map only",
+          "misconception_code": "DS_CONFUSION",
+          "feedback_en": "Local vars live inside frame dicts, ordered strictly on a LIFO call stack.",
+          "feedback_tanglish": "Execution order LIFO call stack dhaan."
+        }
+      ],
+      "correct_option": "C",
+      "hint_en": "Which call finishes first when `f(3)` calls `f(2)` which calls `f(1)`?",
+      "hint_tanglish": "`f(3) -> f(2) -> f(1)`: edhu first return aagum?"
+    },
+    {
+      "id": "REC_07",
+      "concept": "recursion",
+      "difficulty": "core",
+      "prompt": "What does `total([1, 2, 3])` return?",
+      "code_snippet": "def total(nums):\n    if not nums:\n        return 0\n    return nums[0] + total(nums[1:])\nprint(total([1, 2, 3]))",
+      "options": [
+        {
+          "id": "A",
+          "text": "5",
+          "misconception_code": "SLICE_MISS",
+          "feedback_en": "`1 + 2 + 3 = 6`.",
+          "feedback_tanglish": "`1 + 2 + 3 = 6`."
+        },
+        {
+          "id": "B",
+          "text": "3",
+          "misconception_code": "ONLY_LAST",
+          "feedback_en": "`nums[0]` adds `1`, then `2`, then `3`, then base `0`.",
+          "feedback_tanglish": "All elements sum aagum: 6."
+        },
+        {
+          "id": "C",
+          "text": "IndexError",
+          "misconception_code": "EMPTY_SLICE_MYTH",
+          "feedback_en": "`if not nums:` catches `[]` before `nums[0]` runs.",
+          "feedback_tanglish": "`if not nums:` empty list handle pannidum."
+        },
+        {
+          "id": "D",
+          "text": "6",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        }
+      ],
+      "correct_option": "D",
+      "hint_en": "Trace: `1 + total([2, 3])`.",
+      "hint_tanglish": "`1 + (2 + (3 + 0)) = 6`."
+    },
+    {
+      "id": "REC_08",
+      "concept": "recursion",
+      "difficulty": "applied",
+      "prompt": "What happens to `n` in `def power(x, n):` if we pass `n = 0` when the base case is `if n == 1: return x`?",
+      "code_snippet": "def power(x, n):\n    if n == 1:\n        return x\n    return x * power(x, n - 1)",
+      "options": [
+        {
+          "id": "A",
+          "text": "RecursionError because `n` becomes -1, -2, ... and misses the base case",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "B",
+          "text": "Returns 1",
+          "misconception_code": "BASE_CASE_BOUNDARY",
+          "feedback_en": "If `n == 0` isn't checked explicitly (`if n == 0: return 1`), it skips `n == 1`!",
+          "feedback_tanglish": "`n == 0` base case check illana negative-ku pogi crash!"
+        },
+        {
+          "id": "C",
+          "text": "Returns 0",
+          "misconception_code": "BASE_CASE_BOUNDARY",
+          "feedback_en": "`0` is never matched by `if n == 1:`.",
+          "feedback_tanglish": "`n == 1` match aagadhu."
+        },
+        {
+          "id": "D",
+          "text": "Returns x",
+          "misconception_code": "BASE_CASE_BOUNDARY",
+          "feedback_en": "It keeps subtracting 1 forever.",
+          "feedback_tanglish": "Forever subtract pannum."
+        }
+      ],
+      "correct_option": "A",
+      "hint_en": "Always check edge inputs like `0` or empty lists in your base case.",
+      "hint_tanglish": "Base case-la `0` edge case handle pannunga."
+    },
+    {
+      "id": "REC_09",
+      "concept": "recursion",
+      "difficulty": "core",
+      "prompt": "How many total calls to `f` occur for `f(3)`?",
+      "code_snippet": "def f(n):\n    if n <= 0:\n        return 0\n    return 1 + f(n - 1)",
+      "options": [
+        {
+          "id": "A",
+          "text": "3 calls: f(3), f(2), f(1)",
+          "misconception_code": "BASE_CALL_FORGOTTEN",
+          "feedback_en": "The base case call `f(0)` still runs as a stack frame!",
+          "feedback_tanglish": "Base case `f(0)`-um oru call dhaan!"
+        },
+        {
+          "id": "B",
+          "text": "4 calls: f(3), f(2), f(1), f(0)",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "C",
+          "text": "2 calls",
+          "misconception_code": "CALL_COUNT_ERROR",
+          "feedback_en": "Count `f(3), f(2), f(1), f(0)` = 4.",
+          "feedback_tanglish": "Total 4 calls."
+        },
+        {
+          "id": "D",
+          "text": "6 calls",
+          "misconception_code": "CALL_COUNT_ERROR",
+          "feedback_en": "Linear recursion makes only one recursive call per frame.",
+          "feedback_tanglish": "Linear recursion — total 4 calls."
+        }
+      ],
+      "correct_option": "B",
+      "hint_en": "Include the final call that triggers the base case.",
+      "hint_tanglish": "Base case frame-aiyum sethu count pannunga."
+    },
+    {
+      "id": "REC_10",
+      "concept": "recursion",
+      "difficulty": "applied",
+      "prompt": "Why can naive deep recursion hit `RecursionError` in Python even with a correct base case?",
+      "code_snippet": "# e.g. sum_to(5000)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Python forbids recursion over 100",
+          "misconception_code": "LIMIT_MYTH",
+          "feedback_en": "The default recursion limit is ~1000 frames (configurable, but iterative loops avoid stack overflow).",
+          "feedback_tanglish": "Default limit ~1000 stack frames; deep problems-ku iteration use pannalam."
+        },
+        {
+          "id": "B",
+          "text": "Python auto-converts all recursion to loops",
+          "misconception_code": "TCO_MYTH",
+          "feedback_en": "Python intentionally does NOT perform tail-call optimization.",
+          "feedback_tanglish": "Python tail-call optimization pannaadhu."
+        },
+        {
+          "id": "C",
+          "text": "Python enforces a default maximum call-stack depth (~1000 frames)",
+          "misconception_code": null,
+          "feedback_en": "Correct! Solid conceptual trace.",
+          "feedback_tanglish": "Correct! Concept clear-aa purinjirukku."
+        },
+        {
+          "id": "D",
+          "text": "Functions can only return ints up to 1000",
+          "misconception_code": "INT_LIMIT_MYTH",
+          "feedback_en": "Python integers have arbitrary precision.",
+          "feedback_tanglish": "Python int size unlimited."
+        }
+      ],
+      "correct_option": "C",
+      "hint_en": "For linear problems of size `N > 1000`, prefer an iterative loop.",
+      "hint_tanglish": "Large N-ku iterative loop safe!"
+    }
+  ]
+}

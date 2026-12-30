@@ -1,0 +1,33 @@
+# Environments & secrets
+.env
+.venv/
+venv/
+
+# Local databases & runtime caches
+*.db
+*.sqlite
+*.sqlite3
+cache/
+data/gapfinder_ai.db
+
+# Build outputs & JS deps
+web/node_modules/
+web/dist/
+frontend/build/
+frontend/.dart_tool/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

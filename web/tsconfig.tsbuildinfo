@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/api.ts","./src/main.tsx","./src/types.ts","./src/components/academyhero3d.tsx","./src/components/callstack3d.tsx","./src/components/codetracelab.tsx","./src/components/facultyportal.tsx","./src/components/knowledgegraph3d.tsx","./src/components/studentportal.tsx","./src/components/walkthroughview.tsx"],"version":"5.9.3"}

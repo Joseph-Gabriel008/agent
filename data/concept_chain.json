@@ -1,0 +1,54 @@
+{
+  "chain": [
+    {
+      "id": "variables",
+      "title_en": "Variables & Scope",
+      "title_tanglish": "Variables & Scope (Memory Basics)",
+      "icon": "📦",
+      "prerequisite": null,
+      "next": "conditions",
+      "summary_en": "Assignment, mutability, data types, and reference binding in Python.",
+      "summary_tanglish": "Python-la variables epdi value store pannum, mutability and reference epdi work aagum."
+    },
+    {
+      "id": "conditions",
+      "title_en": "Conditions & Boolean Logic",
+      "title_tanglish": "Conditions & Logic (if/elif/else)",
+      "icon": "🔀",
+      "prerequisite": "variables",
+      "next": "loops",
+      "summary_en": "Branching order, truthiness, comparisons, and short-circuit evaluation.",
+      "summary_tanglish": "if/elif/else order, truthy/falsy values, and short-circuit evaluation basics."
+    },
+    {
+      "id": "loops",
+      "title_en": "Loops & Iteration",
+      "title_tanglish": "Loops & Iteration (for/while)",
+      "icon": "🔁",
+      "prerequisite": "conditions",
+      "next": "functions",
+      "summary_en": "range bounds, accumulators, break/continue, and avoiding infinite loops.",
+      "summary_tanglish": "range() end value, accumulator logic, break/continue and loop termination."
+    },
+    {
+      "id": "functions",
+      "title_en": "Functions & Parameters",
+      "title_tanglish": "Functions & Scope (return vs print)",
+      "icon": "⚙️",
+      "prerequisite": "loops",
+      "next": "recursion",
+      "summary_en": "Parameters, return values, local scope, and mutable default pitfalls.",
+      "summary_tanglish": "return vs print difference, local scope, and mutable default argument traps."
+    },
+    {
+      "id": "recursion",
+      "title_en": "Recursion & Call Stack",
+      "title_tanglish": "Recursion & Stack (Base Case)",
+      "icon": "🧠",
+      "prerequisite": "functions",
+      "next": null,
+      "summary_en": "Base cases, recursive steps, stack frames, and termination guarantees.",
+      "summary_tanglish": "Base case illana RecursionError varum; call stack trace epdi work aagum."
+    }
+  ]
+}

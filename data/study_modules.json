@@ -1,0 +1,83 @@
+{
+  "modules": [
+    {
+      "id": "m1_debugging",
+      "icon": "🐞",
+      "badge": "Stack Trace Reader",
+      "title": "Debugging Without Guessing",
+      "goal": "Learn how to trace a failing program from the bottom line of a traceback.",
+      "type": "mcq_module",
+      "prompt": "When Python raises a traceback with 5 frames, where should you look FIRST?",
+      "options": [
+        {"id": "A", "label": "The bottom line (error type + message) and the last frame in your own code", "correct": true},
+        {"id": "B", "label": "Delete the whole file and rewrite it from scratch", "correct": false},
+        {"id": "C", "label": "Wrap the entire program in `try: ... except: pass`", "correct": false}
+      ],
+      "tip": "Always read the exception type and line number in your file before changing code."
+    },
+    {
+      "id": "m2_git_hygiene",
+      "icon": "🌿",
+      "badge": "Git Disciplined",
+      "title": "Git & Secret Safety",
+      "goal": "Keep API keys out of Git and write meaningful commit messages.",
+      "type": "mcq_module",
+      "prompt": "Which file should NEVER be committed to a public GitHub repository?",
+      "options": [
+        {"id": "A", "label": ".env containing your GOOGLE_API_KEY and passwords", "correct": true},
+        {"id": "B", "label": ".env.example containing only placeholder keys", "correct": false},
+        {"id": "C", "label": "README.md with setup instructions", "correct": false}
+      ],
+      "tip": "Always add `.env`, `.venv/`, and local databases to `.gitignore` before your first commit."
+    },
+    {
+      "id": "m3_docs_search",
+      "icon": "📚",
+      "badge": "Docs Navigator",
+      "title": "Searching Technical Docs Fast",
+      "goal": "Practice finding exact Python concepts in the offline reference sandbox.",
+      "type": "docs_search",
+      "tip": "Search concise technical keywords like `recursion`, `mutable`, `scope`, or `range`."
+    },
+    {
+      "id": "m4_ai_ethics",
+      "icon": "⚖️",
+      "badge": "Ethical AI User",
+      "title": "Using AI Without Losing Mastery",
+      "goal": "Distinguish between effective AI mentoring and passive copy-pasting.",
+      "type": "mcq_module",
+      "prompt": "What is the best way to use an AI coding mentor before a lab exam?",
+      "options": [
+        {"id": "A", "label": "Ask it to explain your misconception, trace one example, then solve a fresh problem yourself", "correct": true},
+        {"id": "B", "label": "Paste the exam question and copy the answer without reading it", "correct": false},
+        {"id": "C", "label": "Skip prerequisite topics whenever code passes a single test case", "correct": false}
+      ],
+      "tip": "If you cannot trace the output on paper, you do not own the concept yet."
+    },
+    {
+      "id": "m5_study_sprint",
+      "icon": "⏱️",
+      "badge": "Focus Strategist",
+      "title": "Spaced Retrieval & Time Blocking",
+      "goal": "Structure a focused 30-minute study block for weak prerequisite recovery.",
+      "type": "study_check",
+      "target_phrase": "DIAGNOSE LEARN RETEST",
+      "tip": "Active recall beats re-reading slides: always end a study block with a quick self-quiz."
+    },
+    {
+      "id": "m6_phishing",
+      "icon": "🛡️",
+      "badge": "Cyber Aware",
+      "title": "Spotting Fake Internship / Campus Links",
+      "goal": "Identify unsafe links targeting college students.",
+      "type": "mcq_module",
+      "prompt": "Which message is a RED FLAG phishing attempt?",
+      "options": [
+        {"id": "A", "label": "URGENT! Paid internship confirmed — click bit.ly link and enter college email password + OTP", "correct": true},
+        {"id": "B", "label": "Official placement notice posted inside the verified college LMS portal", "correct": false},
+        {"id": "C", "label": "Syllabus PDF linked from your professor's official university domain", "correct": false}
+      ],
+      "tip": "No legitimate internship or faculty office ever asks for your password or OTP over chat links."
+    }
+  ]
+}
